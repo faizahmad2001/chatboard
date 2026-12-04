@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+        <h1>Chatboard</h1>
+        <p>Sign in to continue</p>
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text"
+               placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               placeholder="Enter password" required>
+
+        <button type="submit" id="login-button">Login</button>
+        <p id="login-error" class="error-message"></p>
+    </form>
+</div>
+
+<div id="app-container" class="app-container hidden">
+
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Chatboard</h2>
+            <button id="logout-button" class="logout-button">Logout</button>
+        </div>
+        <div class="profile-section">
+            <div class="avatar" id="my-avatar">U</div>
+
+            <div class="profile-info">
+                <strong id="my-name">User</strong>
+                <small>My Account</small>
+            </div>
+
+            <button type="button"
+                    id="profile-menu-button"
+                    class="profile-menu-button"
+                    aria-label="Open profile menu">
+                ⋮
+            </button>
+
+            <div id="profile-dropdown" class="profile-dropdown hidden">
+                <div class="profile-dropdown-header">
+                    <strong id="profile-menu-name">User</strong>
+                    <small id="profile-menu-email">Email</small>
+                </div>
+
+                <button type="button" id="view-profile-button">
+                    My Profile
+                </button>
+
+                <button type="button" id="profile-logout-button">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="profile-modal" class="profile-modal hidden">
+            <div class="profile-modal-card">
+                <button type="button"
+                        id="close-profile-modal"
+                        class="close-profile-modal"
+                        aria-label="Close">
+                    ×
+                </button>
+
+                <div class="avatar profile-modal-avatar" id="modal-avatar">U</div>
+
+                <h2 id="modal-profile-name">User</h2>
+                <p id="modal-profile-email">Email</p>
+
+                <p class="profile-account-label">Account Details</p>
+                <div class="profile-detail">
+                    <span>Username</span>
+                    <strong id="modal-profile-username">-</strong>
+                </div>
+                <div class="profile-detail">
+                    <span>User ID</span>
+                    <strong id="modal-profile-id">-</strong>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="search-section">
+            <input id="search-user" type="search"
+                   placeholder="Search users...">
+        </div>
+
+        <div class="conversation-heading">Contacts</div>
+        <div id="conversation-list" class="conversation-list">
+            <p class="empty-state">Loading users...</p>
+        </div>
+    </aside>
+
+    <main id="chat-panel" class="chat-panel">
+        <div id="empty-chat" class="empty-chat">
+            <h2>Welcome to Chatboard</h2>
+            <p>Select a contact to start chatting.</p>
+        </div>
+
+        <section id="active-chat" class="active-chat hidden">
+            <header class="chat-header">
+                <div class="avatar" id="receiver-avatar">U</div>
+                <div class="receiver-details">
+                    <h3 id="receiver-name">User</h3>
+                    <small id="receiver-status">Chat</small>
+                </div>
+            </header>
+
+            <div id="message-area" class="message-area">
+            </div>
+
+            <form id="message-form" class="message-form">
+                <input id="message" type="text"
+                       placeholder="Type a message..." autocomplete="off"
+                       required>
+                <button type="submit" id="send-button">Send</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<div id="app-notice" class="app-notice" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
